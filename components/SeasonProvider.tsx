@@ -4,8 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -25,6 +24,25 @@ type SeasonCtx = {
 const Ctx = createContext<SeasonCtx | null>(null);
 
 const STORAGE_KEY = "portfolio-season";
+const seasonListeners = new Set<() => void>();
+
+function subscribeSeason(listener: () => void) {
+  seasonListeners.add(listener);
+  return () => seasonListeners.delete(listener);
+}
+
+function getClientSeason(): SeasonId {
+  const fromDom = document.documentElement.dataset.season as
+    | SeasonId
+    | undefined;
+  return fromDom && SEASONS.some((s) => s.id === fromDom)
+    ? fromDom
+    : DEFAULT_SEASON;
+}
+
+function getServerSeason(): SeasonId {
+  return DEFAULT_SEASON;
+}
 
 // Client-side script that runs before React hydrates. Reads the stored
 // season and sets data-season on <html> so the first paint already uses
@@ -32,29 +50,20 @@ const STORAGE_KEY = "portfolio-season";
 export const SEASON_BOOT_SCRIPT = `(function(){try{var s=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(SEASONS.map((s) => s.id))};if(s&&ok.indexOf(s)>-1){document.documentElement.dataset.season=s;}else{document.documentElement.dataset.season=${JSON.stringify(DEFAULT_SEASON)};}}catch(e){document.documentElement.dataset.season=${JSON.stringify(DEFAULT_SEASON)};}})();`;
 
 export default function SeasonProvider({ children }: { children: ReactNode }) {
-  const [id, setId] = useState<SeasonId>(DEFAULT_SEASON);
-
-  // On mount: read whatever the boot script already placed on <html>, so
-  // React state matches the DOM attribute from the very first render.
-  useEffect(() => {
-    const fromDom = document.documentElement.dataset.season as
-      | SeasonId
-      | undefined;
-    if (fromDom && SEASONS.some((s) => s.id === fromDom) && fromDom !== id) {
-      setId(fromDom);
-    }
-    // Empty deps: this only runs once to sync with the boot script.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const id = useSyncExternalStore(
+    subscribeSeason,
+    getClientSeason,
+    getServerSeason
+  );
 
   const setSeason = useCallback((next: SeasonId) => {
-    setId(next);
     document.documentElement.dataset.season = next;
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore quota/availability errors — the UI still updates in-memory.
+      // Ignore quota/availability errors — listeners still update in-memory.
     }
+    seasonListeners.forEach((l) => l());
   }, []);
 
   const palette = getPalette(id);

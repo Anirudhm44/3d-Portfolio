@@ -4,8 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -24,35 +23,39 @@ type LanguageCtx = {
 const Ctx = createContext<LanguageCtx | null>(null);
 
 const STORAGE_KEY = "portfolio-lang";
+const langListeners = new Set<() => void>();
+
+function subscribeLang(listener: () => void) {
+  langListeners.add(listener);
+  return () => langListeners.delete(listener);
+}
+
+function getClientLang(): Lang {
+  const domLang = document.documentElement.lang;
+  return domLang === "en" || domLang === "ta" ? domLang : DEFAULT_LANG;
+}
+
+function getServerLang(): Lang {
+  return DEFAULT_LANG;
+}
 
 // Inlined in <head> before hydration so the document lang attribute matches
 // the user's stored preference (avoids FOUC and wrong screen-reader lang).
 export const LANG_BOOT_SCRIPT = `(function(){try{var l=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var ok=${JSON.stringify(LANGUAGES)};if(l&&ok.indexOf(l)>-1){document.documentElement.lang=l;}}catch(e){}})();`;
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
-
-  useEffect(() => {
-    // Sync React state with whatever the boot script already applied to the
-    // <html> element. No-op if the boot script didn't find a stored pref.
-    const domLang = document.documentElement.lang;
-    if (
-      (domLang === "es" || domLang === "en") &&
-      domLang !== lang
-    ) {
-      setLangState(domLang);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Reads document.documentElement.lang via useSyncExternalStore so SSR and
+  // initial hydration match DEFAULT_LANG without a cascading setState effect.
+  const lang = useSyncExternalStore(subscribeLang, getClientLang, getServerLang);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     document.documentElement.lang = next;
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Ignore — state still updates in-memory.
+      // Ignore — listeners still update in-memory.
     }
+    langListeners.forEach((l) => l());
   }, []);
 
   const t = useCallback((path: string) => translate(path, lang), [lang]);

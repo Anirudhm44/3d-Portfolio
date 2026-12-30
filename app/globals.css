@@ -129,6 +129,7 @@
   --color-ice-700: var(--ice-700);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-tamil: var(--font-noto-sans-tamil), "Noto Sans Tamil", "Noto Sans", sans-serif;
 }
 
 body {
@@ -137,6 +138,52 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
   transition: background 600ms ease, color 600ms ease;
+}
+
+/* ─── Tamil typography & alignment ──────────────────────────────────────
+   Loaded only when document language is Tamil (`lang="ta"`). Preserves the
+   exact English typography while giving Tamil script proper shaping,
+   generous line height for vowel marks, and neutral letter spacing. */
+:lang(ta) body,
+:lang(ta) {
+  font-family: var(--font-tamil), var(--font-sans), system-ui, sans-serif;
+}
+
+:lang(ta) h1,
+:lang(ta) h2,
+:lang(ta) h3,
+:lang(ta) h4 {
+  line-height: 1.3;
+  letter-spacing: 0 !important;
+  overflow-wrap: break-word;
+}
+
+:lang(ta) p,
+:lang(ta) li {
+  line-height: 1.72;
+  overflow-wrap: break-word;
+}
+
+:lang(ta) .status-pill,
+:lang(ta) .scroll-indicator,
+:lang(ta) .uppercase {
+  letter-spacing: 0.04em !important;
+  text-transform: none;
+}
+
+:lang(ta) .frost-btn,
+:lang(ta) .frost-chip {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+:lang(ta) .hero-word {
+  padding-bottom: 0.08em;
+}
+
+:lang(ta) [data-kb-section="project4"] h2 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.38;
 }
 
 ::selection {

@@ -1,11 +1,9 @@
 "use client";
 
 import {
-  createElement,
   useEffect,
   useRef,
   type CSSProperties,
-  type ElementType,
   type ReactNode,
 } from "react";
 
@@ -13,7 +11,7 @@ type Direction = "up" | "down" | "left" | "right" | "none";
 
 type RevealProps = {
   children: ReactNode;
-  as?: ElementType;
+  as?: "div" | "article" | "section" | "span";
   delay?: number;
   duration?: number;
   distance?: number;
@@ -38,7 +36,7 @@ export default function Reveal({
   threshold = 0.15,
   once = true,
 }: RevealProps) {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -80,13 +78,13 @@ export default function Reveal({
     ["--reveal-from" as string]: axis[direction],
   };
 
-  return createElement(
-    Tag,
-    {
-      ref,
-      className: `reveal ${className}`.trim(),
-      style,
-    },
-    children
+  return (
+    <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={`reveal ${className}`.trim()}
+      style={style}
+    >
+      {children}
+    </Tag>
   );
 }

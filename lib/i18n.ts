@@ -1,168 +1,168 @@
 // Minimal i18n layer: a single dictionary keyed by dot-path, with each leaf
-// carrying both the ES and EN copy. Consumers read via `useLanguage().t()`
+// carrying both the EN and TA copy. Consumers read via `useLanguage().t()`
 // which resolves the path for the active language. Keeping it flat and
 // co-located (rather than adding a dependency like next-intl) keeps the
 // project tiny and makes the strings easy to audit.
-export type Lang = "es" | "en";
+export type Lang = "en" | "ta";
 
-export const LANGUAGES: Lang[] = ["es", "en"];
-export const DEFAULT_LANG: Lang = "es";
+export const LANGUAGES: Lang[] = ["en", "ta"];
+export const DEFAULT_LANG: Lang = "en";
 
 type Leaf = Record<Lang, string>;
 type Node = Leaf | { [key: string]: Node };
 
 function isLeaf(node: Node): node is Leaf {
-  return typeof (node as Leaf).es === "string";
+  return typeof (node as Leaf).en === "string";
 }
 
 export const DICT = {
   picker: {
-    season: { es: "Estación", en: "Season" },
-    language: { es: "Idioma", en: "Language" },
+    season: { en: "Season", ta: "வண்ணத் தீம்" },
+    language: { en: "Language", ta: "மொழி" },
   },
   seasons: {
-    spring: { es: "Primavera", en: "Spring" },
-    summer: { es: "Verano", en: "Summer" },
-    autumn: { es: "Otoño", en: "Autumn" },
-    winter: { es: "Invierno", en: "Winter" },
+    spring: { en: "Spring", ta: "வசந்தம்" },
+    summer: { en: "Summer", ta: "கோடை" },
+    autumn: { en: "Autumn", ta: "இலையுதிர்" },
+    winter: { en: "Winter", ta: "குளிர்" },
   },
   nav: {
-    aria: { es: "Secciones", en: "Sections" },
-    home: { es: "Inicio", en: "Home" },
-    stack: { es: "Stack", en: "Stack" },
-    experience: { es: "Experiencia", en: "Experience" },
-    project: { es: "Proyecto", en: "Project" },
-    contact: { es: "Contacto", en: "Contact" },
+    aria: { en: "Sections", ta: "பிரிவுகள்" },
+    home: { en: "Home", ta: "முகப்பு" },
+    stack: { en: "Stack", ta: "தொழில்நுட்பங்கள்" },
+    experience: { en: "Experience", ta: "அனுபவம்" },
+    project: { en: "Project", ta: "திட்டம்" },
+    contact: { en: "Contact", ta: "தொடர்பு" },
   },
   header: {
     availability: {
-      es: "Open to opportunities",
       en: "Open to opportunities",
+      ta: "வாய்ப்புகளுக்குத் தயார்",
     },
   },
   hero: {
-    greeting: { es: "Hola, soy", en: "Hi, I am" },
+    greeting: { en: "Hi, I am", ta: "வணக்கம், நான்" },
     roleLine: {
-      es: "Software Engineer & Tech Lead.",
-      en: "Software Engineer & Tech Lead.",
+      en: "Full Stack Developer | TypeScript • React • Next.js • Node.js",
+      ta: "முழு அடுக்கு மென்பொருள் உருவாக்குநர் | TypeScript • React • Next.js • Node.js",
     },
     tagline: {
-      es: "Especializado en ERPs y aplicaciones full-stack para empresas.",
-      en: "Specialised in ERPs and full-stack apps for businesses.",
+      en: "EEE ’27 • Open to SDE Roles",
+      ta: "EEE ’27 • SDE பணியிடங்களுக்குத் தயார்",
     },
-    cv: { es: "Descargar CV", en: "Download CV" },
-    hire: { es: "Contactarme", en: "Contact me" },
-    scroll: { es: "Scroll para explorar", en: "Scroll to explore" },
+    cv: { en: "Download CV", ta: "சுயவிவரத்தை பதிவிறக்கவும்" },
+    hire: { en: "Contact me", ta: "தொடர்பு கொள்ள" },
+    scroll: { en: "Scroll to explore", ta: "மேலும் பார்க்க கீழே நகர்த்தவும்" },
     keysHint: {
-      es: "· hover sobre las teclas",
       en: "· hover over the keys",
+      ta: "· விசைகளின் மீது சுட்டியை நகர்த்தவும்",
     },
   },
   stack: {
-    title: { es: "Tech Stack", en: "Tech Stack" },
+    title: { en: "Tech Stack", ta: "தொழில்நுட்பத் தொகுப்பு" },
     hint: {
-      es: "(hint: pasa el ratón por una tecla)",
       en: "(hint: hover over a key)",
+      ta: "(குறிப்பு: விசையின் மீது சுட்டியை வைக்கவும்)",
     },
     hintMobile: {
-      es: "Las herramientas con las que construyo.",
       en: "The tools I build with.",
+      ta: "நான் பயன்படுத்தும் முக்கிய தொழில்நுட்பங்கள்.",
     },
   },
   experience: {
-    title: { es: "Experience", en: "Experience" },
+    title: { en: "Experience", ta: "பணி அனுபவம்" },
     subtitle: {
-      es: "Mi trayectoria profesional.",
       en: "My professional journey.",
+      ta: "எனது தொழில்முறை அனுபவப் பயணம்.",
     },
   },
   projects: {
-    kicker: { es: "proyecto", en: "project" },
-    viewMore: { es: "Ver más", en: "View more" },
-    openSite: { es: "Abrir sitio", en: "Visit site" },
-    viewCode: { es: "Ver código", en: "View code" },
-    close: { es: "Cerrar", en: "Close" },
-    stackLabel: { es: "Stack", en: "Stack" },
-    overview: { es: "Resumen", en: "Overview" },
+    kicker: { en: "project", ta: "திட்டம்" },
+    viewMore: { en: "View more", ta: "மேலும் அறிய" },
+    openSite: { en: "Visit site", ta: "தளத்தைப் பார்க்க" },
+    viewCode: { en: "View code", ta: "குறியீட்டைப் பார்க்க" },
+    stackLabel: { en: "Tech Stack", ta: "தொழில்நுட்பங்கள்" },
+    close: { en: "Close", ta: "மூடு" },
+    overview: { en: "Overview", ta: "சுருக்கம்" },
   },
   contact: {
-    kicker: { es: "contacto", en: "contact" },
-    title: { es: "¿Hablamos?", en: "Let's talk?" },
+    kicker: { en: "contact", ta: "தொடர்பு" },
+    title: { en: "Let's talk?", ta: "பேசலாமா?" },
     body: {
-      es: "Si lo que has visto te interesa, el teclado ya está listo para recibir el primer mensaje.",
       en: "If what you've seen interests you, the keyboard is ready for the first message.",
+      ta: "எனது பணிகள் உங்களுக்குப் பிடித்திருந்தால், முதல் செய்தியை அனுப்ப தயங்காமல் தொடர்பு கொள்ளுங்கள்.",
     },
-    copyEmail: { es: "Copiar email", en: "Copy email" },
-    openMail: { es: "Abrir mail", en: "Open mailto" },
-    github: { es: "GitHub", en: "GitHub" },
-    linkedin: { es: "LinkedIn", en: "LinkedIn" },
-    emailToast: { es: "Email copiado", en: "Email copied" },
+    copyEmail: { en: "Copy email", ta: "மின்னஞ்சலை நகலெடுக்க" },
+    openMail: { en: "Open mailto", ta: "மின்னஞ்சல் அனுப்ப" },
+    github: { en: "GitHub", ta: "GitHub" },
+    linkedin: { en: "LinkedIn", ta: "LinkedIn" },
+    emailToast: { en: "Email copied", ta: "மின்னஞ்சல் நகலெடுக்கப்பட்டது" },
     footer: {
-      es: "© 2026 Txema Albero. Todos los derechos reservados.",
-      en: "© 2026 Txema Albero. All rights reserved.",
+      en: "© 2026 Anirudh M. All rights reserved.",
+      ta: "© 2026 அனிருத் எம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
     },
   },
   keyboard: {
     taglines: {
+      html5: {
+        en: "The bones of any page.",
+        ta: "எந்த வலைப்பக்கத்திற்கும் அடிப்படை அமைப்பு.",
+      },
+      css3: {
+        en: "What separates good from beautiful.",
+        ta: "நல்ல வடிவமைப்பை அழகாக மாற்றும் நுட்பம்.",
+      },
       javascript: {
-        es: "Donde empezó todo. Sigue aquí, sigue mandando.",
         en: "Where it all started. Still here, still in charge.",
+        ta: "எல்லாம் தொடங்கிய இடம்; இன்றும் வலிமையாக இயங்குகிறது.",
       },
       typescript: {
-        es: "Mismo JS, con cinturón de seguridad.",
         en: "Same JS, with a seatbelt.",
-      },
-      html5: {
-        es: "Los huesos de cualquier página.",
-        en: "The bones of any page.",
-      },
-      css: {
-        es: "El detalle que separa lo bueno de lo bonito.",
-        en: "What separates good from beautiful.",
-      },
-      tailwindcss: {
-        es: "Utility-first. Diseño en el HTML.",
-        en: "Utility-first. Design inside the HTML.",
-      },
-      python: {
-        es: "Se lee como inglés, escala como cohete.",
-        en: "Reads like English, scales like a rocket.",
+        ta: "பாதுகாப்பான வகைகளுடன் கூடிய JavaScript.",
       },
       react: {
-        es: "Componentes, componentes, componentes.",
         en: "Components, components, components.",
+        ta: "மீண்டும் பயன்படுத்தக்கூடிய கூறுகள் கொண்ட UI.",
       },
-      nextdotjs: {
-        es: "React adulto: routing, SSR, edge.",
-        en: "React all grown up: routing, SSR, edge.",
+      python: {
+        en: "Reads like English, scales like a rocket.",
+        ta: "எளிதாகப் படிக்கக்கூடியது; வேகமாகச் செயல்படுவது.",
       },
-      vuedotjs: {
-        es: "El frontend más relajado.",
-        en: "The most relaxed frontend.",
-      },
-      nodedotjs: {
-        es: "JavaScript en el servidor.",
-        en: "JavaScript on the server.",
-      },
-      php: {
-        es: "Mueve más web de la que crees.",
-        en: "Runs more of the web than you think.",
-      },
-      odoo: {
-        es: "ERP que no hace llorar.",
-        en: "ERP that doesn't make you cry.",
-      },
-      postgresql: {
-        es: "La base de datos aburrida que siempre funciona.",
-        en: "The boring database that always works.",
+      java: {
+        en: "Coffee, objects, and a JVM that never quits.",
+        ta: "நம்பகமான பொருள் நோக்கு நிரலாக்கமும் JVM திறனும்.",
       },
       docker: {
-        es: "Igual en mi máquina, igual en producción.",
         en: "Same on my machine, same in production.",
+        ta: "உருவாக்கும் கணினியிலும் சேவையகத்திலும் ஒரே மாதிரி இயங்கும்.",
       },
-      git: {
-        es: "Historia y máquina del tiempo del código.",
-        en: "History and a time machine for your code.",
+      c: {
+        en: "Embedded control, sensors, and low-level logic.",
+        ta: "உள்ளமைந்த கட்டுப்பாடு, உணரிகள் மற்றும் அடிப்படை தர்க்கம்.",
+      },
+      nextdotjs: {
+        en: "React with routing, SSR, and production builds.",
+        ta: "வழித்தடம், SSR மற்றும் தயாரிப்புத் திறன் கொண்ட React.",
+      },
+      redis: {
+        en: "Queues, caching, and fast in-memory state.",
+        ta: "வரிசைகள், தற்காலிக சேமிப்பு மற்றும் வேகமான நினைவகத் தரவு.",
+      },
+      nodedotjs: {
+        en: "JavaScript on the server.",
+        ta: "சேவையகப் பக்க JavaScript இயக்கி.",
+      },
+      express: {
+        en: "Small, fast, and always routing.",
+        ta: "இலகுவான, வேகமான API வழித்தடக் கட்டமைப்பு.",
+      },
+      mongodb: {
+        en: "Documents instead of rows, JSON all the way.",
+        ta: "வரிசைகளுக்குப் பதிலாக நெகிழ்வான JSON ஆவணங்கள்.",
+      },
+      sql: {
+        en: "Ask well, answer fast.",
+        ta: "தெளிவான வினாக்கள், விரைவான தரவு பதில்கள்.",
       },
     },
   },
@@ -177,6 +177,6 @@ export function translate(path: string, lang: Lang): string {
     ref = (ref as { [key: string]: Node })[p];
     if (ref === undefined) return path;
   }
-  if (isLeaf(ref)) return ref[lang] ?? ref.es ?? path;
+  if (isLeaf(ref)) return ref[lang] ?? ref.en ?? path;
   return path;
 }

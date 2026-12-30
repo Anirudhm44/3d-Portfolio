@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Tamil } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import FrozenBackground from "@/components/FrozenBackground";
@@ -22,26 +22,32 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const notoSansTamil = Noto_Sans_Tamil({
+  variable: "--font-noto-sans-tamil",
+  subsets: ["tamil"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://txemaalbero.com"),
-  title: "Txema Albero — Software Engineer & Tech Lead",
+  metadataBase: new URL("http://localhost:3000"),
+  title: "Anirudh M — Software Developer | Full Stack & Backend",
   description:
-    "Portfolio inmersivo de Txema Albero — Software Engineer / Tech Lead. Experiencias web 3D con Next.js y React Three Fiber.",
-  authors: [{ name: "Txema Albero" }],
+    "Personal developer portfolio of Anirudh M featuring cloud deployment infrastructure, application security tooling, Microsoft Power Platform automation, and embedded systems research.",
+  authors: [{ name: "Anirudh M" }],
   openGraph: {
-    title: "Txema Albero — Software Engineer & Tech Lead",
+    title: "Anirudh M — Software Developer | Full Stack & Backend",
     description:
-      "Software Engineer & Tech Lead: ERPs a medida con Odoo, automatización de procesos y aplicaciones full-stack con Python y Next.js.",
+      "Personal developer portfolio of Anirudh M featuring cloud deployment infrastructure, application security tooling, Microsoft Power Platform automation, and embedded systems research.",
     type: "website",
-    locale: "es_ES",
-    url: "https://txemaalbero.com",
-    siteName: "Txema Albero",
+    locale: "en_US",
+    siteName: "Anirudh M",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Txema Albero — Software Engineer & Tech Lead",
+    title: "Anirudh M — Software Developer | Full Stack & Backend",
     description:
-      "Software Engineer & Tech Lead: ERPs a medida con Odoo, automatización de procesos y aplicaciones full-stack con Python y Next.js.",
+      "Personal developer portfolio of Anirudh M featuring cloud deployment infrastructure, application security tooling, Microsoft Power Platform automation, and embedded systems research.",
   },
 };
 
@@ -57,8 +63,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${notoSansTamil.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

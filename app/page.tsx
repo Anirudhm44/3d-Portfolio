@@ -16,12 +16,12 @@ import { useIsMobile } from "@/lib/useIsMobile";
 import { SKILLS_FLAT } from "@/lib/skills";
 import type { Lang } from "@/lib/i18n";
 
-const EMAIL = "josemariaalberobelamendia@gmail.com";
+const EMAIL = "anirudhmadhavan13@gmail.com";
 
-// Localised content lives in `{ es, en }` objects inside these arrays so the
+// Localised content lives in `{ en, ta }` objects inside these arrays so the
 // page can be a straightforward array.map() at render time. Tech names stay
 // as plain strings (they're brand names, not localised).
-type Localised = { es: string; en: string };
+type Localised = { en: string; ta: string };
 
 type Project = ProjectDetail & {
   align: "left" | "right";
@@ -32,145 +32,149 @@ const projects: Project[] = [
   {
     num: "01",
     name: {
-      es: "Contestador IA de Reseñas Google",
-      en: "AI Responder for Google Reviews",
+      en: "ArcPilot",
+      ta: "ArcPilot",
     },
     stack: [
-      "Next.js",
-      "FastAPI",
-      "Python",
-      "PostgreSQL",
-      "Supabase",
-      "Claude API",
-      "Stripe",
-      "Celery",
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "Docker",
+      "GitHub Actions",
+      "GitHub Apps",
+      "GitHub Container Registry (GHCR)",
+      "AWS EC2",
+      "Caddy",
+      "mTLS",
     ],
     desc: {
-      es: "SaaS que genera respuestas personalizadas a reseñas de Google Business Profile con IA, manteniendo el tono de la marca.",
-      en: "SaaS that generates personalised replies to Google Business Profile reviews with AI while keeping the brand tone.",
+      en: "An independently developed cloud deployment platform that imports GitHub repositories, reviews source code and build results, and deploys verified container images to private runtime nodes.",
+      ta: "GitHub களஞ்சியங்களை இறக்குமதி செய்து, மூலக் குறியீடு மற்றும் உருவாக்க முடிவுகளை ஆய்வு செய்து, சரிபார்க்கப்பட்ட container படங்களைத் தனியார் runtime முனைகளில் வெளியிடும் சுயாதீனமாக உருவாக்கப்பட்ட மேகக்கணி வெளியீட்டுத் தளம்.",
     },
     details: {
-      es: "Plataforma orientada a negocios locales en España para gestionar sus reseñas de Google Business Profile. El sistema hace polling cada 15 minutos, llama a Claude para generar respuestas alineadas con el tono de marca y las publica automáticamente (o las manda a revisión). Incluye Stripe con suscripciones y Customer Portal, autenticación con Google OAuth + PKCE, alertas por email/SMS para reseñas negativas y un dashboard con métricas.",
-      en: "A platform for local businesses in Spain to manage their Google Business Profile reviews. The system polls every 15 minutes, uses Claude to draft replies in the brand's tone and publishes them automatically (or sends them to review). Stripe handles subscriptions and Customer Portal, auth is Google OAuth with PKCE, and negative reviews fire email/SMS alerts. Dashboard with metrics included.",
+      en: "Category: Cloud Deployment Platform / Developer Infrastructure\n\nArcPilot is an independently developed platform split across two independent repositories:\n• Launchpad: React-based developer console for repository imports, build reviews, and release management.\n• Cedar: TypeScript-based control plane responsible for GitHub integration, orchestration, image verification, deployment scheduling, and runtime management.\n\nArchitecture & infrastructure:\n• Containerized builds via GitHub Actions and GitHub Container Registry (GHCR).\n• Desired state and history stored in MongoDB, with asynchronous job processing via Redis and BullMQ.\n• A separate runtime agent manages Docker workloads on private runtime nodes, while Caddy handles HTTPS and edge routing with mTLS.\n\nVerification status:\nImplemented and exercised locally with fixture boundaries for GitHub, GHCR, and AWS EC2. Live cloud verification (live image publication, EC2 provisioning, billing, DNS, and public HTTPS production acceptance) remains open and unverified.",
+      ta: "பிரிவு: மேகக்கணி வெளியீட்டுத் தளம் / உருவாக்குநர் உள்கட்டமைப்பு\n\nArcPilot இரண்டு தனித்தனி களஞ்சியங்களாகச் சுயாதீனமாக உருவாக்கப்பட்ட தளமாகும்:\n• Launchpad: களஞ்சிய இறக்குமதி, உருவாக்க ஆய்வு மற்றும் வெளியீட்டு மேலாண்மைக்கான React அடிப்படையிலான உருவாக்குநர் கட்டுப்பாட்டுப் பலகம்.\n• Cedar: GitHub ஒருங்கிணைப்பு, செயல்பாட்டு ஒருங்கிணைப்பு, படம் சரிபார்ப்பு, வெளியீட்டுத் திட்டமிடல் மற்றும் runtime மேலாண்மைக்கான TypeScript அடிப்படையிலான கட்டுப்பாட்டுத் தளம்.\n\nகட்டமைப்பு மற்றும் உள்கட்டமைப்பு:\n• GitHub Actions மற்றும் GitHub Container Registry (GHCR) வழியாக container உருவாக்கங்கள்.\n• நிலை மற்றும் வரலாறு MongoDB இல் சேமிக்கப்படுகிறது; ஒத்திசைவற்ற பணிகள் Redis மற்றும் BullMQ மூலம் செயல்படுத்தப்படுகின்றன.\n• தனித்த runtime முகவர் தனியார் முனைகளில் Docker பணிச்சுமைகளை நிர்வகிக்கிறது; Caddy மற்றும் mTLS மூலம் HTTPS மற்றும் எல்லை வழித்தடம் கையாளப்படுகிறது.\n\nசரிபார்ப்பு நிலை:\nGitHub, GHCR மற்றும் AWS EC2 ஆகியவற்றுக்கான மாதிரி எல்லைகளுடன் (fixtures) உள்ளூரில் செயல்படுத்தப்பட்டுச் சோதிக்கப்பட்டுள்ளது. நேரடி மேகக்கணிச் சரிபார்ப்பு (நேரடி பட வெளியீடு, EC2 வழங்கல், கட்டணம், DNS மற்றும் பொது HTTPS தயாரிப்பு ஏற்பு) இன்னும் திறந்த நிலையில் உள்ளது, சரிபார்க்கப்படவில்லை.",
     },
-    url: "https://revio.txemaalbero.com/",
-    media: [
-      "/projects/revio/landing.png",
-      "/projects/revio/dashboard.png",
-      "/projects/revio/alertas.png",
-      "/projects/revio/analiticas.png",
-      "/projects/revio/negocios.png",
-      "/projects/revio/analiticas-ia.png",
+    repos: [
+      {
+        label: "Launchpad (GitHub)",
+        url: "https://github.com/Anirudhm44/arcpilot-frontend",
+      },
+      {
+        label: "Cedar (GitHub)",
+        url: "https://github.com/Anirudhm44/arcpilot-backend",
+      },
     ],
-    highlights: ["nextdotjs", "tailwindcss", "python", "postgresql"],
+    badge: {
+      en: "Cloud Deployment Platform / Developer Infrastructure",
+      ta: "மேகக்கணி வெளியீட்டுத் தளம் / உள்கட்டமைப்பு",
+    },
+    highlights: [
+      "typescript",
+      "react",
+      "nodedotjs",
+      "express",
+      "mongodb",
+      "redis",
+      "docker",
+    ],
     align: "left",
     section: "project1",
   },
   {
     num: "02",
     name: {
-      es: "Control de Temperaturas APPCC",
-      en: "HACCP Temperature Control",
+      en: "Pre-Launch Security Toolkit",
+      ta: "Pre-Launch Security Toolkit",
     },
     stack: [
-      "Next.js 16",
-      "FastAPI",
-      "Python",
-      "PostgreSQL",
-      "Supabase",
-      "Claude API",
-      "Stripe",
-      "Celery",
+      "Application Security",
+      "Structured Checks",
+      "AI-Assisted Prompts",
+      "Report-Oriented Workflow",
     ],
     desc: {
-      es: "App para restaurantes que digitaliza el registro de temperaturas APPCC y genera planes e informes automáticos para inspecciones sanitarias.",
-      en: "App for restaurants that digitises HACCP temperature logs and auto-generates plans and reports for food safety inspections.",
+      en: "An AI-assisted application security assessment toolkit designed to help developers identify security weaknesses and review application readiness before launch.",
+      ta: "வெளியீட்டிற்கு முன் செயலியின் பாதுகாப்பு பலவீனங்களைக் கண்டறிந்து தயார்நிலையை ஆய்வு செய்ய உருவாக்குநர்களுக்கு உதவும், AI உதவியுடனான செயலிப் பாதுகாப்பு மதிப்பீட்டுக் கருவித்தொகுப்பு.",
     },
     details: {
-      es: "Digitaliza el control APPCC completo de un restaurante: registros de temperatura, trazabilidad, alérgenos y generación asistida por IA de los planes HACCP. Integración con Open Food Facts para importar alérgenos, MFA en la autenticación, multi-idioma con next-intl y pagos por suscripción con Stripe. Backend 100% async con FastAPI + SQLAlchemy y tareas en Celery.",
-      en: "Full HACCP digitisation for a restaurant: temperature logs, traceability, allergens, and AI-assisted generation of HACCP plans. Integrates with Open Food Facts for allergens, MFA-protected auth, i18n with next-intl, subscription billing with Stripe. Fully async backend with FastAPI + SQLAlchemy and Celery workers.",
+      en: "Category: Application Security / Developer Tools\n\nThe toolkit provides structured security assessment prompts and checks covering common application security concerns, paired with a report-oriented workflow for reviewing findings prior to launch.\n\nScope & boundaries:\n• Designed as a structured developer assessment and review aid, not a fully automated penetration-testing platform.\n• Automated checks and passing tests do not prove detection of every vulnerability.\n• Implemented review workflows are distinguished from planned capabilities; see the linked GitHub repository for current implementation details.",
+      ta: "பிரிவு: செயலிப் பாதுகாப்பு / உருவாக்குநர் கருவிகள்\n\nஇந்தக் கருவித்தொகுப்பு பொதுவான செயலிப் பாதுகாப்பு அபாயங்களை உள்ளடக்கிய கட்டமைக்கப்பட்ட மதிப்பீட்டு prompts மற்றும் சோதனைகளையும், கண்டறிதல்களை ஆய்வு செய்வதற்கான அறிக்கை அடிப்படையிலான பணிப்பாய்வையும் வழங்குகிறது.\n\nவரம்பு மற்றும் எல்லைகள்:\n• இது உருவாக்குநர்களுக்கான கட்டமைக்கப்பட்ட பாதுகாப்பு ஆய்வு உதவிக் கருவியாக வடிவமைக்கப்பட்டுள்ளது; முழுமையாகத் தானியங்கி penetration-testing தளம் அல்ல.\n• தானியங்கி சோதனைகளில் தேர்ச்சி பெறுவது அனைத்துப் பாதிப்புகளையும் கண்டறிந்துவிட்டது என்பதற்கான உத்தரவாதம் அல்ல.\n• செயல்படுத்தப்பட்ட பணிப்பாய்வுகள் திட்டமிடப்பட்ட திறன்களிலிருந்து தெளிவாக வேறுபடுத்தப்பட்டுள்ளன; தற்போதைய விவரங்களுக்கு இணைக்கப்பட்ட GitHub களஞ்சியத்தைப் பார்க்கவும்.",
     },
-    url: "https://aptia.txemaalbero.com/",
-    media: [
-      "/projects/aptia/landing.png",
-      "/projects/aptia/panel.png",
-      "/projects/aptia/registros.png",
-      "/projects/aptia/carta-alergenos.png",
-      "/projects/aptia/inspeccion.png",
-      "/projects/aptia/cuestionario.png",
-    ],
-    highlights: ["nextdotjs", "tailwindcss", "python", "postgresql", "typescript"],
-    badge: { es: "En desarrollo", en: "In progress" },
+    github: "https://github.com/Anirudhm44/prelaunch-security-toolkit",
+    badge: {
+      en: "Application Security / Developer Tools",
+      ta: "செயலிப் பாதுகாப்பு / உருவாக்குநர் கருவிகள்",
+    },
+    highlights: [],
     align: "right",
     section: "project2",
   },
   {
     num: "03",
     name: {
-      es: "Gestor de Finanzas Personales",
-      en: "Personal Finance Tracker",
+      en: "GatePass Management System",
+      ta: "GatePass Management System",
     },
     stack: [
-      "Django",
-      "Python",
-      "SQLite",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "Chart.js",
-      "pandas",
+      "Microsoft Power Apps",
+      "Microsoft Power Automate",
+      "Microsoft SharePoint",
+      "Microsoft Power BI",
+      "Microsoft Teams",
+      "Microsoft Outlook",
     ],
     desc: {
-      es: "Dashboard para seguimiento de ingresos, gastos y objetivos de ahorro con visualizaciones gráficas, importación desde Excel e informes mensuales.",
-      en: "Dashboard to track income, expenses and savings goals with visual charts, Excel import and monthly reports.",
+      en: "Centralized Microsoft Power Platform application digitizing Inward (IGP), Returnable (RGP), and Non-Returnable (NRGP) gate pass requests, approvals, reminders, and reporting.",
+      ta: "உள்ளே வரும் (IGP), திரும்பக்கூடிய (RGP) மற்றும் திரும்பாத (NRGP) கேட் பாஸ் கோரிக்கைகள், ஒப்புதல்கள், நினைவூட்டல்கள் மற்றும் அறிக்கைகளை டிஜிட்டல்மயமாக்கும் Microsoft Power Platform செயலி.",
     },
     details: {
-      es: "Aplicación Django clásica (MVT) para finanzas personales: categorización de gastos, objetivos de ahorro, importación masiva desde Excel (xlsx/xls) y gráficos con Chart.js. Temas claro/oscuro hechos con CSS puro y sin dependencias frontend. Un proyecto que prioriza simplicidad y robustez: sin frameworks en el cliente, autenticación nativa de Django, base de datos SQLite.",
-      en: "Classic Django (MVT) app for personal finance: expense categorisation, savings goals, bulk import from Excel (xlsx/xls) and Chart.js-powered graphs. Light/dark themes in pure CSS with zero frontend dependencies. A project that favours simplicity and robustness: no client framework, Django's built-in auth, SQLite storage.",
+      en: "Category: Business Process Automation / Microsoft Power Platform\nClassification: Personal Portfolio Project (originated during an internship at Prodapt Solutions and showcased here with explicit permission from the Team Lead).\n\nOverview & workflow:\nDigitizes and automates the movement of materials into and out of an organization through a centralized application managing Inward (IGP), Returnable (RGP), and Non-Returnable (NRGP) gate passes.\n• Power Apps: centralized request submission interface.\n• SharePoint: request records and audit history.\n• Power Automate: department-based approval workflows, Outlook and Microsoft Teams notifications, automated pending-approval reminders, escalations, and expected return date tracking for RGP requests.\n• Power BI: dashboards monitoring gate pass activity, approval status, departmental trends, and overdue returnable items.\n\nConfidentiality note:\nPresented using sanitized, generic descriptions only. No internal company data, employee records, private SharePoint URLs, credentials, or proprietary source materials are disclosed, and this is not represented as an independently developed commercial product.",
+      ta: "பிரிவு: வணிகச் செயல்முறை தானியக்கம் / Microsoft Power Platform\nவகைப்பாடு: தனிப்பட்ட போர்ட்ஃபோலியோ திட்டம் (Prodapt Solutions பயிற்சிப் பணியின் போது உருவாக்கப்பட்டு, Team Lead இன் வெளிப்படையான அனுமதியுடன் இங்கு காட்சிப்படுத்தப்படுகிறது).\n\nகண்ணோட்டம் மற்றும் பணிப்பாய்வு:\nஒரு நிறுவனத்தின் உள்ளேயும் வெளியேயும் செல்லும் பொருட்களின் இயக்கத்தை IGP, RGP மற்றும் NRGP கேட் பாஸ்கள் வழியாக ஒருங்கிணைத்துத் தானியக்கமாக்குகிறது.\n• Power Apps: கோரிக்கைகளைச் சமர்ப்பிப்பதற்கான மைய இடைமுகம்.\n• SharePoint: கோரிக்கைப் பதிவுகள் மற்றும் தணிக்கை வரலாறு.\n• Power Automate: துறை வாரியான ஒப்புதல் பணிப்பாய்வுகள், Outlook மற்றும் Microsoft Teams அறிவிப்புகள், நிலுவை ஒப்புதல்களுக்கான தானியங்கி நினைவூட்டல்கள், மேல்நிலை அறிவிப்புகள் மற்றும் RGP திரும்பும் தேதி கண்காணிப்பு.\n• Power BI: கேட் பாஸ் செயல்பாடு, ஒப்புதல் நிலை, துறைப் போக்குகள் மற்றும் தாமதமான RGP உருப்படிகளுக்கான அறிக்கைப் பலகைகள்.\n\nரகசியத்தன்மை குறிப்பு:\nபொதுவான மற்றும் சுத்திகரிக்கப்பட்ட விவரங்கள் மட்டுமே இங்கு பகிரப்பட்டுள்ளன. நிறுவனத்தின் உள் தரவு, ஊழியர் விவரங்கள், தனியார் SharePoint URLகள், கடவுச்சொற்கள் அல்லது உரிமம் கொண்ட மூலக் குறியீடு எதுவும் வெளியிடப்படவில்லை. இது தனிப்பட்ட வணிகத் தயாரிப்பாகக் கூறப்படவில்லை.",
     },
-    github: "https://github.com/Txemalon/Gestor-de-gastos-personales",
-    media: [
-      "/projects/gestor-gastos/dashboard.png",
-      "/projects/gestor-gastos/wallets.png",
-      "/projects/gestor-gastos/transacciones.png",
-      "/projects/gestor-gastos/categorias.png",
-      "/projects/gestor-gastos/reportes.png",
-      "/projects/gestor-gastos/inversiones.png",
-    ],
-    highlights: ["python", "javascript", "html5", "css"],
+    badge: {
+      en: "Personal Project · Power Platform",
+      ta: "தனிப்பட்ட திட்டம் · Power Platform",
+    },
+    highlights: [],
     align: "left",
     section: "project3",
   },
   {
     num: "04",
     name: {
-      es: "Tienda online de dianas",
-      en: "Dartboards e-commerce",
+      en: "ESP32-Based Industrial CO₂ Capture Prototype Using an Activated Carbon Filter and Automated Airflow Control",
+      ta: "செயல்படுத்தப்பட்ட கார்பன் வடிகட்டி மற்றும் தானியங்கி காற்றோட்டக் கட்டுப்பாட்டுடன் கூடிய ESP32 அடிப்படையிலான தொழில்துறை CO₂ பிடிப்பு முன்மாதிரி",
     },
     stack: [
-      "Next.js 15",
-      "React",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "NextAuth",
-      "Stripe",
-      "Framer Motion",
+      "ESP32",
+      "Embedded C",
+      "NDIR CO₂ Sensor",
+      "Activated Carbon Filter",
+      "OLED Display",
+      "Relay Module",
+      "Solenoid Valve",
+      "DC Fans",
+      "Power Electronics",
+      "Sensor Integration",
     ],
     desc: {
-      es: "E-commerce moderno para venta de dianas con pagos integrados, autenticación social, panel de administración y animaciones fluidas.",
-      en: "Modern e-commerce for dartboards with integrated payments, social auth, an admin panel and smooth animations.",
+      en: "Experimental ESP32-based prototype integrating an activated carbon filter, automated airflow control, and real-time NDIR CO₂ monitoring on an OLED display.",
+      ta: "செயல்படுத்தப்பட்ட கார்பன் வடிகட்டி, தானியங்கி காற்றோட்டக் கட்டுப்பாடு மற்றும் OLED திரையில் நேரடி NDIR CO₂ கண்காணிப்பு ஆகியவற்றை ஒருங்கிணைக்கும் சோதனை ESP32 முன்மாதிரி.",
     },
     details: {
-      es: "Tienda online completa con catálogo, carrito y checkout con Stripe. NextAuth con Google OAuth y credenciales, rate limiting con Upstash Redis, validación con Zod y un panel de administración separado (AdminJS sobre Express, puerto 3001). Transiciones y microinteracciones con Framer Motion para darle un acabado más premium que una tienda al uso.",
-      en: "A full e-commerce with catalogue, cart and Stripe checkout. NextAuth with Google OAuth and credentials, Upstash Redis for rate limiting, Zod validation, and a separate admin panel (AdminJS on Express, port 3001). Framer Motion powers transitions and micro-interactions for a more premium feel than a typical shop.",
+      en: "Category: Embedded Systems / IoT / Research Project\n\nHardware & integration:\nCombines an ESP32 microcontroller, an NDIR CO₂ sensor, inlet and outlet DC fans, a relay module, a solenoid valve, a power supply, a buck converter, an activated carbon filter, and an OLED display.\n\nOperation:\nEmbedded C controls the airflow sequence and sensor-data display. The prototype operates an inlet fan for a predefined period, followed by an outlet fan, while the NDIR sensor monitors outlet CO₂ concentration and displays measurements in real time on the OLED screen.\n\nExperimental status:\nThis is an experimental research prototype demonstrating embedded control, gas sensing, automated airflow management, and hardware integration — not a commercially validated industrial carbon capture system. Measured sensor readings are distinct from proven CO₂ capture performance; no capture efficiency, removal percentages, or capacity figures are claimed without comparable inlet and outlet measurements and supporting experimental evidence.",
+      ta: "பிரிவு: உள்ளமைந்த அமைப்புகள் / IoT / ஆராய்ச்சித் திட்டம்\n\nவன்பொருள் ஒருங்கிணைப்பு:\nESP32 நுண்கட்டுப்பாட்டி, NDIR CO₂ உணரி, உள்ளீட்டு மற்றும் வெளியீட்டு DC விசிறிகள், ரிலே தொகுதி, சோலனாய்டு வால்வு, மின் வழங்கி, பக் மாற்றி, செயல்படுத்தப்பட்ட கார்பன் வடிகட்டி மற்றும் OLED திரை ஆகியவற்றை ஒருங்கிணைக்கிறது.\n\nசெயல்பாடு:\nEmbedded C நிரல் காற்றோட்ட வரிசையையும் உணரித் தரவுக் காட்சியையும் கட்டுப்படுத்துகிறது. முன்வரையறுக்கப்பட்ட நேரத்திற்கு உள்ளீட்டு விசிறி இயங்கிய பின் வெளியீட்டு விசிறி இயங்குகிறது; NDIR உணரி வெளியீட்டு CO₂ அளவை நேரடியாகக் கண்காணித்து OLED திரையில் காட்டுகிறது.\n\nசோதனை நிலை:\nஇது உள்ளமைந்த கட்டுப்பாடு, வாயு உணர்தல், தானியங்கி காற்றோட்ட மேலாண்மை மற்றும் வன்பொருள் ஒருங்கிணைப்பைக் காட்டும் சோதனை ஆராய்ச்சி முன்மாதிரியாகும்; வணிகரீதியாக நிரூபிக்கப்பட்ட தொழில்துறை கார்பன் பிடிப்பு அமைப்பு அல்ல. அளவிடப்பட்ட உணரி மதிப்புகள் நிரூபிக்கப்பட்ட CO₂ பிடிப்புத் திறனுக்குச் சமமானவை அல்ல; ஒப்பிடக்கூடிய உள்ளீட்டு மற்றும் வெளியீட்டு அளவீடுகள் மற்றும் சோதனைச் சான்றுகள் இல்லாமல் பிடிப்புத் திறன் சதவீதங்கள் எதுவும் கூறப்படவில்லை.",
     },
-    media: [
-      "/projects/dianas/packs.png",
-      "/projects/dianas/catalogo.png",
-    ],
-    highlights: ["nextdotjs", "react", "typescript", "tailwindcss", "postgresql"],
-    badge: { es: "En construcción", en: "Under construction" },
+    badge: {
+      en: "Embedded Systems / IoT / Research",
+      ta: "உள்ளமைந்த அமைப்புகள் / IoT / ஆராய்ச்சி",
+    },
+    highlights: ["c"],
     align: "right",
     section: "project4",
   },
@@ -186,37 +190,46 @@ const experiences: Array<{
   stack: string[];
 }> = [
   {
-    role: { es: "Tech Lead", en: "Tech Lead" },
-    company: "Activalink",
-    period: { es: "2023 — Presente", en: "2023 — Present" },
-    location: { es: "Alcoy, España", en: "Alcoy, Spain" },
+    role: {
+      en: "Delivery Intern – Microsoft Power Platform",
+      ta: "Delivery Intern – Microsoft Power Platform",
+    },
+    company: "Prodapt Solutions Private Limited",
+    period: { en: "June 2025 – July 2025", ta: "ஜூன் 2025 – ஜூலை 2025" },
+    location: { en: "Chennai, Tamil Nadu", ta: "சென்னை, தமிழ்நாடு" },
     summary: {
-      es: "Activalink implementa y adapta ERPs para pymes y grandes empresas. Desarrollo módulos y personalizaciones custom sobre Odoo, integraciones a medida y proyectos de implantación llave en mano. Lidero un equipo de 3 desarrolladores: nuestro trabajo se mide en tiempo ahorrado y errores evitados.",
-      en: "Activalink implements and customises ERPs for SMBs and large companies. I build custom modules and personalisations on top of Odoo, bespoke integrations, and end-to-end implementation projects. I lead a team of 3 developers: our work is measured in time saved and errors avoided.",
+      en: "Delivery internship on Microsoft Power Platform focused on digitising gate-pass processes.",
+      ta: "கேட் பாஸ் செயல்முறைகளை டிஜிட்டல்மயமாக்குவதில் கவனம் செலுத்திய Microsoft Power Platform பயிற்சிப் பணி.",
     },
     bullets: [
       {
-        es: "OCR de facturas en Odoo — de 4 h/día a 30 min (−87 %).",
-        en: "Invoice OCR in Odoo — from 4 h/day down to 30 min (−87 %).",
+        en: "Contributed to the design and implementation of a GatePass Management System on Microsoft Power Platform digitizing Inward (IGP), Returnable Outward (RGP), and Non-Returnable Outward (NRGP) gate passes. Also showcased in the main Projects section with explicit Team Lead permission.",
+        ta: "IGP, RGP மற்றும் NRGP கேட் பாஸ்களை டிஜிட்டல்மயமாக்கும் GatePass Management System வடிவமைப்பு மற்றும் செயல்படுத்தலில் பங்களித்தேன். Team Lead இன் வெளிப்படையான அனுமதியுடன் முதன்மைத் திட்டங்கள் பிரிவிலும் காட்சிப்படுத்தப்பட்டுள்ளது.",
       },
       {
-        es: "Logística con mapa interactivo — −60 % errores de seguimiento.",
-        en: "Interactive logistics map — −60 % tracking errors.",
+        en: "Built a Power Apps front end with conditional field logic by gate pass type, backed by SharePoint Online lists holding multi-stage approval records and status tracking.",
+        ta: "கேட் பாஸ் வகைக்கேற்ப நிபந்தனைப் புலத் தர்க்கத்துடன் கூடிய Power Apps முகப்புப் பக்கத்தையும், பல-நிலை ஒப்புதல் பதிவுகள் மற்றும் நிலை கண்காணிப்புக்காக SharePoint Online பட்டியல்களையும் உருவாக்கினேன்.",
       },
       {
-        es: "Conciliación automática — cierre contable de 3 días a medio día.",
-        en: "Automated reconciliation — monthly close from 3 days to half a day.",
+        en: "Automated routing, Outlook/Teams approvals, escalations, and overdue RGP reminders with Power Automate.",
+        ta: "வழித்தடம், Outlook/Teams ஒப்புதல்கள், மேல்நிலை அறிவிப்புகள் மற்றும் தாமதமான RGP நினைவூட்டல்களை Power Automate மூலம் தானியக்கமாக்கினேன்.",
       },
       {
-        es: "Dashboards financieros — detección temprana de facturas sin emitir.",
-        en: "Financial dashboards — early detection of uninvoiced orders.",
+        en: "Built Power BI dashboards for pass volumes, departmental trends, and pending or overdue requests.",
+        ta: "பாஸ் எண்ணிக்கை, துறை வாரியான போக்குகள் மற்றும் நிலுவை அல்லது தாமதமான கோரிக்கைகளுக்கான Power BI அறிக்கைப் பலகைகளை உருவாக்கினேன்.",
       },
     ],
-    stack: ["Odoo", "Python", "PostgreSQL", "Next.js", "TypeScript", "Docker"],
+    stack: [
+      "Microsoft Power Platform",
+      "Power Apps",
+      "Power Automate",
+      "Power BI",
+      "SharePoint Online",
+    ],
   },
 ];
 
-function pick<T>(loc: { es: T; en: T }, lang: Lang): T {
+function pick<T>(loc: { en: T; ta: T }, lang: Lang): T {
   return loc[lang];
 }
 
@@ -256,13 +269,13 @@ export default function Home() {
         )}
 
         {/* Header */}
-        <header className="fixed top-0 inset-x-0 z-50 px-6 sm:px-10 md:px-14 py-5 flex items-center justify-between pointer-events-none">
+        <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-10 md:px-14 py-5 flex items-center justify-between gap-2 pointer-events-none">
           <div className="flex items-center gap-3 pointer-events-auto">
             <span
               data-cursor="hover"
               className="text-sm font-semibold tracking-tight text-ice-100 whitespace-nowrap"
             >
-              Txema Albero
+              Anirudh M
             </span>
             {/* Wrapper (not the pill itself) carries the hide: .status-pill
                 hard-sets display:inline-flex, which beats Tailwind's .hidden
@@ -275,7 +288,7 @@ export default function Home() {
             <SeasonPicker />
             <span className="hidden md:inline-flex">
             <a
-              href="https://github.com/Txemalon/3d-portfolio"
+              href="https://github.com/Anirudhm44"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="hover"
@@ -314,9 +327,9 @@ export default function Home() {
                 {t("hero.greeting")}
               </p>
               <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[8.5rem] font-bold tracking-[-0.03em] text-ice-50 leading-[0.92] whitespace-nowrap">
-                <HeroWord text="Txema" delay={120} />
+                <HeroWord text="Anirudh" delay={120} />
                 <br />
-                <HeroWord text="Albero" delay={260} className="text-ice-400" />
+                <HeroWord text="M" delay={260} className="text-ice-400" />
               </h1>
               <p
                 className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl leading-relaxed fade-in-up"
@@ -333,7 +346,7 @@ export default function Home() {
                 style={{ ["--d" as string]: "700ms" }}
               >
                 <a
-                  href={lang === "en" ? "/cv_en.pdf" : "/cv.pdf"}
+                  href="/cv_en.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -366,7 +379,7 @@ export default function Home() {
                     so desktop keeps everything on a single line. */}
                 <div className="basis-full h-0 md:hidden" aria-hidden />
                 <a
-                  href="https://es.linkedin.com/in/jose-mar%C3%ADa-albero-belamendia-b9319a246"
+                  href="https://linkedin.com/in/anirudhm4"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -379,7 +392,7 @@ export default function Home() {
                   </svg>
                 </a>
                 <a
-                  href="https://github.com/Txemalon"
+                  href="https://github.com/Anirudhm44"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="hover"
@@ -553,7 +566,7 @@ export default function Home() {
               key={p.num}
               data-kb-section={p.section}
               data-kb-highlights={(p.highlights ?? []).join(",")}
-              className="relative py-20 md:min-h-screen flex items-center p-6 sm:p-10 md:p-14 overflow-hidden"
+              className="relative py-24 md:min-h-screen flex items-center px-5 sm:px-10 md:px-14 overflow-hidden"
             >
               <span
                 aria-hidden
@@ -569,7 +582,7 @@ export default function Home() {
                   p.align === "left"
                     ? "max-w-xl relative"
                     : // Right-aligned cards get extra right padding on md+ so
-                      // the action buttons ("Ver más") don't sit under the
+                      // the action buttons ("View more") don't sit under the
                       // fixed SectionNav dots on the right edge. On mobile they
                       // collapse to a normal left-aligned full-width card.
                       "max-w-xl relative md:ml-auto md:text-right md:mr-16 lg:mr-24"
@@ -581,7 +594,13 @@ export default function Home() {
                   </p>
                 </Reveal>
                 <Reveal delay={80}>
-                  <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ice-50 leading-[1.05] mb-4">
+                  <h2
+                    className={
+                      p.num === "04"
+                        ? "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-ice-50 leading-[1.15] mb-4"
+                        : "text-3xl sm:text-5xl font-semibold tracking-tight text-ice-50 leading-[1.05] mb-4"
+                    }
+                  >
                     {pick(p.name, lang)}
                   </h2>
                 </Reveal>
@@ -691,7 +710,7 @@ export default function Home() {
                     {t("contact.openMail")}
                   </a>
                   <a
-                    href="https://github.com/Txemalon"
+                    href="https://github.com/Anirudhm44"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"
@@ -700,7 +719,7 @@ export default function Home() {
                     {t("contact.github")}
                   </a>
                   <a
-                    href="https://es.linkedin.com/in/jose-mar%C3%ADa-albero-belamendia-b9319a246"
+                    href="https://linkedin.com/in/anirudhm4"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="hover"

@@ -3,6 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Environment,
+  Html,
   Lightformer,
   Text,
   Text3D,
@@ -107,7 +108,7 @@ const SECTION_STATES: Record<string, KeyboardState> = {
     scale: 0.95,
   },
   // Contact — mirrors the hero pose (same yaw/pitch/roll and scale) but
-  // pushed to the right so the "¿Hablamos?" copy can sit on the left. The
+  // pushed to the right so the "Let's talk?" copy can sit on the left. The
   // Keyboard component also reuses the hero-style cinematic idle swing
   // while this section is active.
   contact: {
@@ -426,17 +427,22 @@ function Keycap({
   const matRef = useRef<THREE.MeshPhysicalMaterial>(null);
   const baseEmissive = 0.3;
 
-  // Each key gets its own random frequency + phase, stable across re-renders
-  // so every keycap's random bob feels independent (no synchronised wave).
-  // Sampled once at mount.
-  const randomBob = useMemo(
-    () => ({
-      freq: 0.6 + Math.random() * 0.6, // 0.6..1.2 Hz-ish
-      phase: Math.random() * Math.PI * 2,
-      threshold: 0.45 + Math.random() * 0.2, // 0.45..0.65 — higher = rarer pop
-    }),
-    []
-  );
+  // Each key gets its own deterministic pseudo-random frequency + phase
+  // derived from its slug so every keycap's idle bob feels independent
+  // without calling impure Math.random() during render.
+  const randomBob = useMemo(() => {
+    let hash = 2166136261;
+    for (let i = 0; i < icon.slug.length; i++) {
+      hash ^= icon.slug.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const r = (shift: number) => ((hash >>> shift) & 0xff) / 255;
+    return {
+      freq: 0.6 + r(0) * 0.6, // 0.6..1.2 Hz-ish
+      phase: r(8) * Math.PI * 2,
+      threshold: 0.45 + r(16) * 0.2, // 0.45..0.65 — higher = rarer pop
+    };
+  }, [icon.slug]);
 
   const iconTexture = useMemo(
     () => makeIconTexture(icon.path, `#${icon.hex}`),
@@ -589,7 +595,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const isMobile = mobile;
   const { palette } = useSeason();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeSection, activeSectionRef, highlightsRef] = useActiveSection();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   // Mutable holders for the smoothed target — kept off React state so
@@ -791,18 +797,44 @@ function Keyboard({ mobile }: { mobile: boolean }) {
                 metalness={0}
               />
             </Text3D>
-            <Text
-              position={[0, -0.05, 0]}
-              fontSize={0.12}
-              color="#a6c5e4"
-              anchorX="left"
-              anchorY="top"
-              maxWidth={2.2}
-              lineHeight={1.25}
-              overflowWrap="break-word"
-            >
-              {t(`keyboard.taglines.${hoveredIcon.slug}`)}
-            </Text>
+            {lang === "ta" ? (
+              <Html
+                position={[0, -0.1, 0]}
+                zIndexRange={[30, 0]}
+                style={{
+                  width: "240px",
+                  pointerEvents: "none",
+                }}
+              >
+                <div
+                  lang="ta"
+                  style={{
+                    color: "#a6c5e4",
+                    fontFamily:
+                      'var(--font-noto-sans-tamil), "Noto Sans Tamil", "Noto Sans", sans-serif',
+                    fontSize: "13px",
+                    lineHeight: 1.65,
+                    textShadow: "0 2px 10px rgba(0, 0, 0, 0.7)",
+                    overflowWrap: "break-word",
+                  }}
+                >
+                  {t(`keyboard.taglines.${hoveredIcon.slug}`)}
+                </div>
+              </Html>
+            ) : (
+              <Text
+                position={[0, -0.05, 0]}
+                fontSize={0.12}
+                color="#a6c5e4"
+                anchorX="left"
+                anchorY="top"
+                maxWidth={2.2}
+                lineHeight={1.25}
+                overflowWrap="break-word"
+              >
+                {t(`keyboard.taglines.${hoveredIcon.slug}`)}
+              </Text>
+            )}
           </group>
         </Suspense>
       )}
