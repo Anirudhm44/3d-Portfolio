@@ -137,8 +137,8 @@ const projects: Project[] = [
       ta: "பிரிவு: வணிகச் செயல்முறை தானியக்கம் / Microsoft Power Platform\nவகைப்பாடு: தனிப்பட்ட போர்ட்ஃபோலியோ திட்டம் (Prodapt Solutions பயிற்சிப் பணியின் போது உருவாக்கப்பட்டு, Team Lead இன் வெளிப்படையான அனுமதியுடன் இங்கு காட்சிப்படுத்தப்படுகிறது).\n\nகண்ணோட்டம் மற்றும் பணிப்பாய்வு:\nஒரு நிறுவனத்தின் உள்ளேயும் வெளியேயும் செல்லும் பொருட்களின் இயக்கத்தை IGP, RGP மற்றும் NRGP கேட் பாஸ்கள் வழியாக ஒருங்கிணைத்துத் தானியக்கமாக்குகிறது.\n• Power Apps: கோரிக்கைகளைச் சமர்ப்பிப்பதற்கான மைய இடைமுகம்.\n• SharePoint: கோரிக்கைப் பதிவுகள் மற்றும் தணிக்கை வரலாறு.\n• Power Automate: துறை வாரியான ஒப்புதல் பணிப்பாய்வுகள், Outlook மற்றும் Microsoft Teams அறிவிப்புகள், நிலுவை ஒப்புதல்களுக்கான தானியங்கி நினைவூட்டல்கள், மேல்நிலை அறிவிப்புகள் மற்றும் RGP திரும்பும் தேதி கண்காணிப்பு.\n• Power BI: கேட் பாஸ் செயல்பாடு, ஒப்புதல் நிலை, துறைப் போக்குகள் மற்றும் தாமதமான RGP உருப்படிகளுக்கான அறிக்கைப் பலகைகள்.\n\nரகசியத்தன்மை குறிப்பு:\nபொதுவான மற்றும் சுத்திகரிக்கப்பட்ட விவரங்கள் மட்டுமே இங்கு பகிரப்பட்டுள்ளன. நிறுவனத்தின் உள் தரவு, ஊழியர் விவரங்கள், தனியார் SharePoint URLகள், கடவுச்சொற்கள் அல்லது உரிமம் கொண்ட மூலக் குறியீடு எதுவும் வெளியிடப்படவில்லை. இது தனிப்பட்ட வணிகத் தயாரிப்பாகக் கூறப்படவில்லை.",
     },
     badge: {
-      en: "Personal Project · Power Platform",
-      ta: "தனிப்பட்ட திட்டம் · Power Platform",
+      en: "June - July 2025",
+      ta: "ஜூன் - ஜூலை 2025",
     },
     highlights: [],
     align: "left",
@@ -332,7 +332,7 @@ export default function Home() {
                 <HeroWord text="M" delay={260} className="text-ice-400" />
               </h1>
               <p
-                className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl leading-relaxed fade-in-up"
+                className="mt-8 text-base sm:text-lg md:text-xl text-ice-200 max-w-xl md:max-w-[20rem] lg:max-w-xl leading-relaxed fade-in-up"
                 style={{ ["--d" as string]: "520ms" }}
               >
                 {t("hero.roleLine")}
@@ -342,7 +342,7 @@ export default function Home() {
 
               {/* CTAs */}
               <div
-                className="mt-10 flex flex-wrap items-center gap-3 pointer-events-auto fade-in-up"
+                className="mt-10 flex flex-wrap items-center gap-3 md:max-w-[20rem] lg:max-w-none pointer-events-auto fade-in-up"
                 style={{ ["--d" as string]: "700ms" }}
               >
                 <a

@@ -799,22 +799,27 @@ function Keyboard({ mobile }: { mobile: boolean }) {
             </Text3D>
             {lang === "ta" ? (
               <Html
-                position={[0, -0.1, 0]}
+                position={[-0.55, -0.18, 0]}
                 zIndexRange={[30, 0]}
                 style={{
-                  width: "240px",
+                  width: "210px",
                   pointerEvents: "none",
                 }}
               >
                 <div
                   lang="ta"
                   style={{
-                    color: "#a6c5e4",
+                    color: "#e9f2fb",
                     fontFamily:
                       'var(--font-noto-sans-tamil), "Noto Sans Tamil", "Noto Sans", sans-serif',
                     fontSize: "13px",
-                    lineHeight: 1.65,
-                    textShadow: "0 2px 10px rgba(0, 0, 0, 0.7)",
+                    lineHeight: 1.6,
+                    background: "rgba(6, 14, 28, 0.82)",
+                    border: "1px solid rgba(166, 197, 228, 0.25)",
+                    borderRadius: "10px",
+                    padding: "8px 11px",
+                    backdropFilter: "blur(8px)",
+                    boxShadow: "0 10px 28px rgba(0, 0, 0, 0.45)",
                     overflowWrap: "break-word",
                   }}
                 >
